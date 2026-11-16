@@ -1,5 +1,9 @@
 # Times New Roman verification
 
+The audit below records the anonymous October version. The November camera-ready
+version includes Alexander V. Mantzaris and James H. Korris with affiliations and
+email addresses; its body and font configuration are unchanged.
+
 Verified on 11 October 2026. The updated source is `main.tex` and the compiled
 paper was originally named `draft.pdf` and is now `main.pdf` in this directory.
 Run `python3 build.py` here to compile

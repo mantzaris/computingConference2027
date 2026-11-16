@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -49,7 +50,20 @@ def main():
     data = (BUILD / 'main.pdf').read_bytes()
     PDF.write_bytes(data)
     (PROJECT / 'main.pdf').write_bytes(data)
+    archive = HERE / 'SEM_camera_ready_source.zip'
+    inputs = ['main.tex', 'references.bib'] + list(manifest['assets'])
+    with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as bundle:
+        for name in inputs:
+            bundle.write(HERE / name, name)
+        bundle.writestr('README_SOURCE.txt',
+            'Camera-ready source: Alexander V. Mantzaris and James H. Korris.\n'
+            'Requires XeLaTeX, genuine Times New Roman fonts and the standard packages\n'
+            'named in main.tex, including newtxmath and fontspec. Fonts are not bundled.\n'
+            'From this extracted directory run three times:\n'
+            'xelatex -halt-on-error main.tex\n'
+            'Output: main.pdf. The bibliography is embedded; no BibTeX step is needed.\n')
     print(PDF)
+    print(archive)
 
 if __name__ == '__main__':
     main()

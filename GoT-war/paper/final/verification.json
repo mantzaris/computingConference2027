@@ -33,9 +33,9 @@
     2
   ],
   "conference_requirements_checked": {
-    "date": "2026-10-14",
+    "date": "2026-11-15",
     "url": "https://saiconference.com/Computing/CallforPapers",
-    "anonymous_review": true,
+    "submission_stage": "camera-ready",
     "main_page_limit": 18,
     "additional_page_limit": 7,
     "abstract_word_limits": [
@@ -60,7 +60,7 @@
     "rendered_text_matches": true,
     "project_inputs_self_contained": true,
     "input_hashes": {
-      "manuscript.tex": "8e0e7370444af82b41a8c3bb28075c1da18389793f1fa7c9097099c7171aaafd",
+      "manuscript.tex": "14944aa2deb3f78c80d1958bd6a5d5d33e4a0c4029b01dfb535f813aade6d16b",
       "captions.tex": "99fe609f4005f560d5cce919372f5f8e5e3fde9c0dec7d3e03413f1ea6e1aad4",
       "benchmark_values.tex": "7f914eca5689d2f86aeaa1bbd7a289327d71ec562ab67a85fdb0b69328cfd00e",
       "references.bib": "82d75235c6ecb0ddc345f13ad145e307b5826d450f2610df6fd44acf2a73a19d",
@@ -77,11 +77,11 @@
     },
     "system_dependencies": "A LaTeX distribution with pdfLaTeX, BibTeX and the standard packages named in manuscript.tex, including newtx."
   },
-  "source_sha256": "8e0e7370444af82b41a8c3bb28075c1da18389793f1fa7c9097099c7171aaafd",
+  "source_sha256": "14944aa2deb3f78c80d1958bd6a5d5d33e4a0c4029b01dfb535f813aade6d16b",
   "bibliography_sha256": "82d75235c6ecb0ddc345f13ad145e307b5826d450f2610df6fd44acf2a73a19d",
   "benchmark_values_sha256": "7f914eca5689d2f86aeaa1bbd7a289327d71ec562ab67a85fdb0b69328cfd00e",
-  "pdf_sha256": "5e6cbe175b2639460c92f439d93e4b11ecc69866ef3dcdba8ade716aa226b3be",
-  "pdf_bytes": 404140,
+  "pdf_sha256": "e8310c76a06980adacc1a52ae29c163758739ae77e221bf1a3fa22f1adb8a1b7",
+  "pdf_bytes": 405863,
   "checks": {
     "abstract_150_to_250_words": true,
     "main_at_most_18_pages": true,
@@ -92,7 +92,8 @@
     "captions_15_to_30_words": true,
     "seven_figure_captions_at_most_two_lines": true,
     "all_pdf_fonts_embedded": true,
-    "author_field_empty": true,
+    "camera_ready_authors": true,
+    "camera_ready_affiliations": true,
     "no_identifying_project_strings": true,
     "actual_template_width": true,
     "no_editorial_status_language": true,

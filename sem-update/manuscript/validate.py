@@ -150,7 +150,7 @@ def main():
     assert np.allclose(decisions.mean_feasible_regret_a,.00042141919)
     claim('Wind identical regret across methods',decisions.mean_feasible_regret_a.nunique(),1,p4+'decision_summary.csv')
 
-    # Bibliography, anonymity, reader-facing language and build checks.
+    # Bibliography, authorship, reader-facing language and build checks.
     tex_files=[HERE/'main.tex']
     tex=tex_files[0].read_text()
     assert not re.search(r'\\(?:input|include|bibliography|bibliographystyle)\s*\{',tex), 'Manuscript requires external LaTeX content'
@@ -181,9 +181,9 @@ def main():
     pages=int(re.search(r'^Pages:\s+(\d+)',info,re.M).group(1))
     assert appendix_page-1<=18 and pages-appendix_page+1<=7
     author=re.search(r'^Author:[ \t]*(.*)$',info,re.M)
-    assert author is None or not author.group(1).strip()
+    assert author and all(name in author.group(1) for name in ['Alexander V. Mantzaris', 'James H. Korris'])
     pdftext=BUILD.joinpath('manuscript.txt').read_text()
-    for forbidden in ['mantzaris','computingConference2027','sem-update/','ad21e60','8c452ac','a17a8f7','6b836ef','phase two','phase three','phase four','TODO','placeholder','test-suite']:
+    for forbidden in ['computingConference2027','sem-update/','ad21e60','8c452ac','a17a8f7','6b836ef','phase two','phase three','phase four','TODO','placeholder','test-suite']:
         assert forbidden.lower() not in pdftext.lower(), forbidden
     assert pdftext.count('Declaration on Generative AI')==1
     result=dict(status='passed',claims_checked=len(CLAIMS),source_hashes=SOURCES,

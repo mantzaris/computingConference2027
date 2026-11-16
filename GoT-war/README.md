@@ -1,8 +1,10 @@
 # GoT-war
 
-## Final conference paper
+## Camera-ready conference paper
 
 **[Open GoT-war_final_paper.pdf](paper/final/GoT-war_final_paper.pdf)** — the full 22-page paper, *Explaining Narrative Events with Generative AI and Structural Causal Models*.
+
+**[Camera-ready source ZIP](paper/final/GoT-war_camera_ready_source.zip)**. Authors: Alexander V. Mantzaris and James H. Korris.
 
 The final paper is in **[`paper/final/`](paper/final/)**, together with its [LaTeX source](paper/final/manuscript.tex), bibliography, figures and [build instructions](paper/final/README.md). The PDF is tracked in Git. The version 1–3 summaries below describe earlier project stages; their PDFs are historical versions.
 

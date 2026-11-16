@@ -1,4 +1,4 @@
-"""Build and check the anonymous Computing Conference 2027 manuscript.
+"""Build and check the camera-ready Computing Conference 2027 manuscript.
 
 Run from GoT-war: python3 scripts/build_narrative_paper.py
 Final PDF: paper/final/GoT-war_final_paper.pdf.
@@ -19,6 +19,7 @@ import subprocess
 import statistics
 import sys
 import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper/final"
@@ -324,9 +325,10 @@ def build():
         "captions_15_to_30_words": all(15 <= n <= 30 for n in caption_words.values()),
         "seven_figure_captions_at_most_two_lines": len(caption_lines) == 7 and max(caption_lines) <= 2,
         "all_pdf_fonts_embedded": not re.search(r"\sno\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$", fonts, re.M),
-        "author_field_empty": not re.search(r"^Author:[ \t]*[^ \t\r\n]", info, re.M),
+        "camera_ready_authors": all(name in info and name in text for name in ["Alexander V. Mantzaris", "James H. Korris"]),
+        "camera_ready_affiliations": all(value in text for value in ["University of Central Florida", "Creative Technologies Inc.", "alexander.mantzaris@ucf.edu", "james.korris@cretecinc.com"]),
         "no_identifying_project_strings": not any(s in (text+info).lower() for s in
-            ["mantzaris", "computingconference2027", "github.com", "/home/resort", "author information"]),
+            ["computingconference2027", "github.com", "/home/resort", "author information"]),
         "actual_template_width": "PAPER-TEXTWIDTH: 347.12354pt" in log,
         "no_editorial_status_language": not re.search(
             r"this draft|temporary|pending|awaits? (?:author|review)|before submission|authors must|TODO|placeholder",
@@ -354,9 +356,9 @@ def build():
         "caption_words": caption_words, "references": len(citation_keys),
         "bibliography_audit": bibliography,
         "rendered_caption_lines": caption_lines,
-        "conference_requirements_checked": {"date": "2026-10-14",
+        "conference_requirements_checked": {"date": "2026-11-15",
             "url": "https://saiconference.com/Computing/CallforPapers",
-            "anonymous_review": True, "main_page_limit": 18, "additional_page_limit": 7,
+            "submission_stage": "camera-ready", "main_page_limit": 18, "additional_page_limit": 7,
             "abstract_word_limits": [150, 250], "generative_ai_declaration_required": True},
         "figures": len(figure_hashes), "figure_hashes": figure_hashes,
         "template_sha256": sha(PAPER / "svproc.cls"),
@@ -373,6 +375,20 @@ def build():
     print(json.dumps({k:v for k,v in result.items() if k not in {"figure_hashes", "caption_words", "retained_science"}}, indent=2))
     if not all(checks.values()):
         raise SystemExit("Verification failed: " + ", ".join(k for k,v in checks.items() if not v))
+    archive = PAPER / "GoT-war_camera_ready_source.zip"
+    with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as bundle:
+        for name in input_files:
+            bundle.write(PAPER / name, name)
+        bundle.write(BUILD / 'manuscript.bbl', 'manuscript.bbl')
+        bundle.writestr('README_SOURCE.txt',
+            'Camera-ready source: Alexander V. Mantzaris and James H. Korris.\n'
+            'Requires TeX Live with pdfLaTeX, BibTeX and newtx.\n'
+            'From this extracted directory run:\n'
+            'pdflatex -halt-on-error manuscript.tex\nbibtex manuscript\n'
+            'pdflatex -halt-on-error manuscript.tex\npdflatex -halt-on-error manuscript.tex\n'
+            'Output: manuscript.pdf. All manuscript figures and template files are included.\n')
+    print(archive)
+
 
 
 if __name__ == "__main__":

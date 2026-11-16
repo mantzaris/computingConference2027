@@ -1,3 +1,7 @@
+# Camera-ready package (2026-11-15)
+
+Both author names, affiliations and emails supplied by the user are now in the final PDF and metadata. The [source ZIP](../paper/final/GoT-war_camera_ready_source.zip) includes standalone compilation instructions. The manuscript body is unchanged; the build verifies named authors instead of anonymity. Older review and anonymous-build notes below describe prior versions.
+
 # Final conference paper location
 
 The final manuscript is **[paper/final/GoT-war_final_paper.pdf](../paper/final/GoT-war_final_paper.pdf)**.

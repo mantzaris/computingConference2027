@@ -1,6 +1,8 @@
 # Intervention-guided repair of generative SCMs
 
-**Full conference paper:** [main.pdf — Graph Repair and Intervention Prediction with Generative Structural Equation Models](main.pdf), 24 pages. The compiled PDF is directly in this directory, with an identical [copy beside the LaTeX source](manuscript/main.pdf). Both PDFs and the [source](manuscript/main.tex) are tracked in Git. See the [manuscript build instructions](manuscript/README.md).
+**Camera-ready conference paper:** [main.pdf — Graph Repair and Intervention Prediction with Generative Structural Equation Models](main.pdf), 24 pages. The compiled PDF is directly in this directory, with an identical [copy beside the LaTeX source](manuscript/main.pdf). Both PDFs and the [source](manuscript/main.tex) are tracked in Git. See the [manuscript build instructions](manuscript/README.md).
+
+**[Camera-ready source ZIP](manuscript/SEM_camera_ready_source.zip)**. Authors: Alexander V. Mantzaris and James H. Korris.
 
 Execution workspace for Computing Conference 2027. Everything maintained here
 stays under `sem-update/`, on `main`. The user handles pushing. No submission or

@@ -25,6 +25,7 @@ data/derived/segments.private.jsonl
 *.tar
 *.tgz
 *.zip
+!/paper/final/GoT-war_camera_ready_source.zip
 *.gz
 *.bundle
 *.safetensors
