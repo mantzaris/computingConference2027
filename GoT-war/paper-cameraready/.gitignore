@@ -1,0 +1,9 @@
+# Optional standalone LaTeX builds; the scripted build uses .private/ instead.
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk

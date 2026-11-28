@@ -1,0 +1,390 @@
+\documentclass{svproc}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL ../paper/final/manuscript.tex               Sun Nov 15 22:04:05 2026
+%DIF ADD main-cameraready.tex   Sat Nov 28 12:04:07 2026
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,amsmath,booktabs,array,url,flafter}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Explaining Narrative Events with Generative AI and Structural Causal Models},pdfauthor={Alexander V. Mantzaris and James H. Korris},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{captions.tex}
+\input{benchmark_values.tex}
+\newcommand{\doop}{\operatorname{do}}
+\newcommand{\Pa}{\operatorname{Pa}}
+\newcommand{\ep}[1]{\textup{#1}}
+\typeout{PAPER-TEXTWIDTH: \the\textwidth}
+\typeout{PAPER-TEXTHEIGHT: \the\textheight}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+%DIF LISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\mainmatter
+\raggedbottom
+\title{Explaining Narrative Events with Generative AI and Structural Causal Models}
+\titlerunning{Explaining Narrative Events}
+\author{Alexander V. Mantzaris\inst{1} \and James H. Korris\inst{2}}
+\authorrunning{A. V. Mantzaris and J. H. Korris}
+\institute{University of Central Florida (UCF)\\
+4000 University Blvd, Orlando, FL 32817, USA\\
+\email{alexander.mantzaris@ucf.edu}
+\and
+Creative Technologies Inc.\\
+\email{james.korris@cretecinc.com}}
+\maketitle
+\par\smallskip{\footnotesize\noindent Review copy: \DIFadd{blue underlining = additions}; \DIFdel{red strikeout = deletions}.}\par\smallskip
+
+\begin{abstract}
+Interconnected narratives distribute explanations across actions, beliefs, discussions and earlier decisions. A chronological summary can recover what happened while leaving unclear how these elements come together. We present a method that combines generative AI interpretation with structural causal models to construct readable, inspectable causal maps. Generative models propose meaningful events, intermediate steps and passage linked explanations. Structural equations specify how conditions combine, and partial functions preserve behavior left unspecified. Interventions change selected events and propagate their consequences through fixed mechanisms. A worked Crow and the Pitcher example shows why adding stones matters with initially low water but becomes unnecessary when water is already reachable. The principal application comprises \DIFdelbegin \DIFdel{of }\DIFdelend six Game of Thrones television narratives. Their maps distinguish resources from coordinated action at 'Blackwater', motivation from opportunity at the 'Red Wedding', relief from removal of an obstruction at 'Winterfell', and command from voluntary service at 'Astapor'. Six of 18 application questions distinguish the two scenario models considered in each case. A separate controlled text benchmark supports synthesis followed by execution over direct answering, particularly on outcome changing questions. The contribution connects source passages, readable relationship descriptions and executable joint mechanisms in visual graphs. Readers can trace an explanation, inspect how influences converge and locate the assumptions responsible for different hypothetical outcomes.
+\keywords{narrative explanation, generative AI, structural causal models, causal maps, counterfactual reasoning}
+\end{abstract}
+
+
+
+
+\section{Introduction}
+\DIFdelbegin \DIFdel{An explanation of narrative events often depends on more than }\DIFdelend \DIFaddbegin \DIFadd{Explaining a narrative event often requires more than identifying }\DIFaddend its immediate predecessor. A battle can turn on an available resource, the decision to deploy it, a rumor, an effective action, the opponent's movement and more. A betrayal can depend on grievance, protection from retaliation and the victims' presence. These elements may appear in different scenes and involve different characters. Bringing them together requires interpretation\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend specifying how they work together requires a representation of their joint mechanism.
+Research on narrative comprehension connects this problem to readers' efforts to explain goals, actions and consequences, and associates causal connectivity with recall and judgments of event importance \cite{graesser1994,trabasso1985}. This motivates organizing an interwoven story around the relationships that carry consequences across scenes.
+Generative AI offers a way to organize this material. It can identify event meanings, connect references across passages, propose intermediate steps and describe how one event spawns an opportunity for another. A readable causal map preserves these proposals as inspectable relationships. Structural causal models (SCMs) add a complementary capability\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend they state how an event depends on its parents and on contextual conditions, so that a hypothetical change has a defined consequence \cite{pearl2009}. An arrow then carries both a narrative explanation and a role in a local mechanism allowing for a visual graph to be constructed.
+
+The contribution is a causal map in which each relationship connects a passage based interpretation to an executable mechanism. A reader can follow why an event matters, inspect how it combines with other conditions, and change one condition to see what follows. Informative edge descriptions explain the process and joint equations distinguish requirements from alternative routes\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend interventions reveal which conclusions depend on additional assumptions. This combination goes beyond listing events or drawing causal arrows. It also keeps evidence that an event occurred separate from evidence for an influence and from assumptions about its exact function.
+
+The television narrative of \emph{Game of Thrones} makes these questions concrete. Character and faction stories intersect across episodes\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend acquiring a resource creates a later military opportunity, a broken alliance changes the risks of betrayal, and a request for support shapes a subsequent conflict. Beliefs, grievances, resources, rumors, \DIFdelbegin \DIFdel{aliances}\DIFdelend \DIFaddbegin \DIFadd{alliances}\DIFaddend , and timing work together rather than in isolation. Six local case studies examine particular outcomes within this larger narrative. 'Blackwater' connects an earlier acquisition to a coordinated trap; the Red Wedding connects motivation and protection to access to the victims\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend 'Winterfell' separates an obstruction from its removal, and Astapor follows command into armed action and voluntary service. These cases offer several complementary explanations, rather than a series wide causal graph.
+A worked example introduces the equations before the television application. A separate controlled benchmark tests execution on explicit rules\DIFdelbegin \DIFdel{and this is a useful application context since the narrative has multiple event building }\DIFdelend \DIFaddbegin \DIFadd{, complementing the narrative application in which multiple events build }\DIFaddend up at the same time.
+
+
+
+
+\section{Motivating Example: The Crow and the Pitcher}\label{sec:crow}
+For context, 'a thirsty crow finds water below its reach, adds stones, raises the water and drinks'. For this controlled reference example, an original retelling adds explicit rules about stone availability, an intact pitcher and initial reachability. These rules specify a small mechanism rather than relying on every reader to supply the same unstated physical assumptions.
+Let $S$ mean that enough stones are available, $I$ that the pitcher is intact, and $B$ that the water is initially reachable. Let $A$ denote adding enough stones, $R$ raising the water, $T$ water being reachable after the action, and $D$ drinking. Each variable is Boolean\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend one means that the defined event occurs or condition holds. Sufficient water and the crow's readiness to act and drink are held fixed. The specified rules are
+\begin{equation}\label{eq:crow}
+ A=S,\qquad R=I\land A,\qquad
+ T=I\land(B\lor R),\qquad D=T.
+\end{equation}
+Here $\land$, $\lor$ and $\neg$ mean conjunction, disjunction and negation. Thus adding stones raises the water in the intact pitcher. Water is reachable either because it was reachable initially or because it has been raised, provided the pitcher retains access. Drinking follows reachability within the stated context. Figure \ref{fig:crow} gives these rules readable event and relationship labels.
+
+
+
+
+
+\begin{samepage}
+The factual inputs are $S=I=1$ and $B=0$. Executing the equations gives $A=R=T=D=1$. Now prevent stone addition, keeping the water initially low. Replacing the first equation by $A=0$ gives $R=T=D=0$\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the crow cannot drink through the represented route. In a contrasting intervention, prevent addition and make the water initially reachable, setting $A=0$ and $B=1$. Then $R=0$ but $T=D=1$. The same prevented action has different consequences because the second route to reachability remains available.
+\par
+\end{samepage}
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{crow.pdf}
+\caption{\CrowCaption}\label{fig:crow}
+\end{figure}
+
+The map therefore explains more than the sequence ``stones, rising water, drinking.'' It distinguishes an action from its intermediate physical effect and separates that effect from an already satisfied condition. Stones are required for drinking in the first context, but not in every context admitted by the model. The joint reachability equation makes this distinction precise. Additional controlled reference examples in Appendices \ref{app:humpty} and \ref{app:wolf} illustrate repair and credibility mechanisms \DIFdelbegin \DIFdel{on other well known simple stories compared to }\DIFdelend \DIFaddbegin \DIFadd{in other familiar stories that are simpler than }\DIFaddend Game of Thrones.
+
+
+
+
+\section{Related Work}
+Narrative coherence involves more than temporal order. Trabasso and van den Broek connect causal networks with memory and perceived importance \cite{trabasso1985}; Graesser et al. describe readers' search for explanations linking events, goals and states \cite{graesser1994}. Computational narrative planning makes character intentions and action preconditions explicit when constructing a plot \cite{riedl2010}. For interpreting existing texts, Chambers and Jurafsky's event chains connect events sharing a protagonist and learn partial temporal order \cite{chambers2008}, while Elson et al. extract literary social networks from dialogue \cite{elson2010}. These representations organize complementary aspects of a story. The Story Cloze Test evaluates selection of a coherent ending \cite{mostafazadeh2016}; executing a specified intervention asks a different question about how an altered condition propagates.
+
+Recent work directly constructs causal graphs from narratives. Li et al. \cite{li2025} extract agent centered events, use linguistic features to classify narrative roles, and iteratively refine a connected graph. Koupaee et al. \cite{koupaee2025} combine language model experts for different semantic relations and use the resulting graphs for event forecasting and reasoning. ATOMIC distinguishes commonsense intentions, preconditions and effects \cite{sap2019}, and COMET generates descriptions of such inferential knowledge \cite{bosselut2019}. These resources help characterize a possible missing step, but a particular narrative requires passage support. Our additional question concerns the joint rule behind incoming arrows: complementary requirements and substitute routes can share a graph while producing different intervention answers.
+
+Language models also supply causal knowledge and answer causal questions. K{\i}c{\i}man et al. examine capabilities and failure modes across graph specification, effect reasoning and event causality \cite{kiciman2024}. CLadder tests associational, interventional and counterfactual queries generated from formal causal models \cite{jin2023}; Corr2Cause tests which causal relationships follow from supplied dependence statements \cite{jin2024}. These tasks separate familiar causal knowledge from reasoning under explicit assumptions. Feder et al. survey a further setting, estimating effects with text as a treatment, outcome or confounder \cite{feder2022}. Extracting a proposed relationship from a passage, discovering structure from observational data, and executing a specified SCM therefore require different evidence. Our application constructs interpretations and examines their consequences, without estimating effects from repeated narrative observations.
+
+The separation of interpretation and computation builds on language-to-program reasoning. PAL and Program of Thoughts delegate generated computations to interpreters \cite{gao2023,chen2023}. LINC translates premises into first-order logic for a theorem prover \cite{olausson2023}; Logic-LM additionally revises formalizations using solver errors \cite{pan2023}. Self-Refine studies iterative feedback and revision by the language model itself \cite{madaan2023}. Our refinement combines contextual source checking with concrete function counterexamples. The executable object persists as a narrative model, with event meanings, passage links and partial mechanisms available for inspection across several questions.
+
+SCMs supply the intervention semantics \cite{pearl2009}. Bynum and Cho's sequence driven SCMs combine user defined structure with language model defined mechanisms to generate observational, interventional and counterfactual data \cite{bynum2025}. Here generative interpretation also proposes variables and dependencies, while finite functions make their behavior inspectable. Retrieval-augmented generation combines external passages with generation \cite{lewis2020}, and ALCE evaluates whether citations support generated claims \cite{gao_citations2023}. Our staged corpus searches retain the passages supporting each mechanism and distinguish that support from assumptions completing its function.
+
+Human-facing explanation research motivates the final representation. Miller emphasizes contrastive questions, selective explanations and the audience's context \cite{miller2019}. Wachter et al. show how an alternative outcome can organize an explanation of a decision \cite{wachter2018}; their feature-change formulation also makes clear why a counterfactual explanation need not itself encode causal dependencies. Our scenarios propagate changes through explicit dependencies. Explanatory Debugging connects faithful explanations with users' ability to inspect and correct a system \cite{kulesza2015}, while Explainability Fact Sheets distinguish functional properties, usability and validation \cite{sokol2020}. Together these perspectives motivate maps whose passages, relationship descriptions, joint rules and scenario results can be examined together. The present study demonstrates that inspectable representation; its effect on readers is a separate empirical question.
+
+
+
+\section{Methodology}\label{sec:method}
+\subsection{From passages to mechanism records}
+Construction begins by specifying an outcome, time interval and explanatory boundary. ``The assault is repelled by the end of the battle'' differs from ``the enemy fleet suffers severe losses.'' A useful variable states which event occurs, for whom, and by when. Its record includes an operational definition, domain, actor, event time, factual state and passage references. Reports and beliefs are distinguished from the external events they concern\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the episode containing a retrospective report need not be the time of the reported event.
+The source collection is broader than the initial model context. Episodes are organized into locatable passage containers. Retrieval first covers relevant actors, events and decisions; generation then proposes questions about missing connections. These questions search the broader case corpus, and surrounding passages are read before accepting a relationship. A proposed mechanism can therefore trigger further retrieval, splitting of a conflated variable, insertion of a supported mediator, correction of temporal scope or retraction of an unsupported connection. Chronological succession alone does not establish a causal edge.
+External passages provide a checkable basis for generation, as motivated by retrieval-augmented work \cite{lewis2020}. Our implementation uses corpus searches and contextual inspection rather than training a joint retriever and generator. Following the distinction between citation presence and citation support in ALCE \cite{gao_citations2023}, each mechanism records what the cited material actually establishes.
+
+Each proposed edge retains a short graphical phrase and a fuller process description. The record identifies conditions, qualifications, supporting passages, what each passage supports, contradictory material and unresolved gaps. A relationship may be explicitly stated, contextually inferred, hypothetical, contradicted or unresolved. This description governs construction: a distinction between permission and action, for example, can require two variables before an equation is chosen. Children with several parents also receive a joint description of how those influences combine.
+Three judgments remain separate. A passage can establish that an event occurred; it can support a directional influence; and it can constrain a particular functional form. Evidence for the first two does not automatically establish the third. ``Helps'' and ``enables'' need contextual interpretation, whereas ``is necessary'' or ``exactly when'' makes a stronger, testable commitment. Short labels communicate the process; the accompanying record carries its qualifications.
+
+
+
+\subsection{Explicit mechanisms and interventions}
+For each endogenous event or state $X_i$, the structural specification is
+\begin{equation}\label{eq:scm}
+ X_i=f_i(\Pa_i,U_i).
+\end{equation}
+Here $\Pa_i$ is the collection of parent events represented in the graph, $U_i$ contains contextual inputs, and $f_i$ is the local mechanism. The present models use finite, principally Boolean domains and an acyclic dependency graph. The equations express whether a defined event occurs or condition holds. They are constructed rules, not statistical regression equations fitted to repeated observations.
+An intervention $\doop(X_k=x)$ replaces the equation or input assignment for $X_k$ by the constant $x$. Other functions and the factual background remain fixed. For example, $\doop(A=0)$ in the Crow model replaces $A=S$ while retaining the rise, reachability and drinking rules. With $I=1$ and $B=0$, the change propagates through $R$ and $T$ to $D=0$. A joint intervention replaces more than one assignment at once, as in $\doop(A=0,B=1)$.
+
+Several incoming arrows require a joint rule. In Eq. \ref{eq:crow}, the intact pitcher and stone addition are jointly required for the represented rise, whereas initial reachability and raised water provide alternative routes to reachability. Inhibition is represented by a negated condition, as when timely relief prevents an encirclement from persisting. An event can therefore contribute by supplying an input, completing a conjunction, providing a substitute route or removing an obstruction. Execution follows these mechanisms through intermediate events and convergence points. It evaluates a shared event once, even when several explanatory paths pass through it; the present application attaches neither probabilities nor additive responsibility weights to those paths.
+
+
+
+\subsection{Preserving incomplete mechanisms}
+A narrative often depicts only one combination of inputs, whereas an executable function covers other combinations too. The representation can leave these unencoded configurations unspecified. It then represents a family of functions satisfying the encoded evidence constraints and additional assumptions, rather than inventing a complete rule. Execution can evaluate one explicit scenario, enumerate a small family, or search a larger family with stated coverage. Appendix \ref{app:uncertainty} defines the outcome sets and distinguishes complete results from sampled possibilities.
+
+The broad application families deliberately fix factual input-output rows while leaving many unobserved rows free. They are conservative sets of possible mechanisms under that encoding, not complete formalizations of everything a passage might imply. An unresolved answer therefore describes the encoded constraints. It can reflect missing formalization as well as uncertainty in the narrative; these are different diagnoses. Complete scenarios add explicit assumptions so that readers can explore their consequences. Two scenarios may reproduce the same battle while giving reinforcements different counterfactual roles. Their generation frequencies are not probabilities, and agreement among sampled candidates alone does not establish that every compatible function gives the same answer.
+
+\subsection{Consistency, refinement and presentation}
+The workflow checks three links: source to description, description to function, and function to reported result. Source checking combines passage-location verification with contextual semantic review. For small finite mechanisms, formal claims can be checked over all input configurations. If a parent is asserted to be necessary, every configuration in which that parent is absent must make the child absent. Examining only the all-zero row is insufficient. A violated proposition yields a concrete counterexample. An unspecified row compatible with both outcomes instead identifies an encoding gap, unless the retained constraints exclude the prose claim altogether.
+Discrepancies lead to a limited revision, rejection or an unresolved status, with original proposals preserved. Established facts cannot be relaxed to obtain an executable model. Prose explanations receive computed states and outcomes. Mechanical checks verify those values\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend semantic review considers interpretation and source support.
+
+The application used Qwen3-14B-AWQ, a quantized member of the Qwen3 family \cite{qwen2025}, for source-grounded proposals and retrieval questions. A Codex assistant subsequently read source packets and adjacent context, constructed the final mechanisms and scenario equations, and recorded revisions. The final application models are assistant-refined syntheses, distinct from the initial generator outputs.
+Figures render these accepted mechanism records. Solid edges denote explicitly supported directional relationships\DIFdelbegin \DIFdel{where the }\DIFdelend \DIFaddbegin \DIFadd{, whereas }\DIFaddend dashed edges denote contextual interpretations. Neither style certifies an exact Boolean function. Compact equations state the scenario being examined, and fuller conditions and references appear in the mechanism catalogue. Detail views show a local mechanism; conclusions about a later outcome use the complete model, whose additional mechanisms are described where needed. Mathematical symbols are local to each case.
+
+\subsection{A construction trace: the Blackwater trap}\label{sec:construction}
+The wildfire sequence illustrates the full process. In the source collection \cite{screenscripts}, \ep{S02E05}, passage S15, establishes Tyrion's control of the supply. In \ep{S02E09}, S14 describes its release from a ship\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend S15 describes Tyrion's torch signal and Bronn's flaming arrow\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend S16 and S19 describe ignition and fleet losses. These passage identifiers are the transcript's scene and line locators, including S15L1 for the signal with an arrow sequence. They make each part of the proposed mechanism recoverable from a small passage set.
+The initial Qwen proposal identified Tyrion's decision to control wildfire and its defensive use, but a subsequent source pass incorrectly assigned the arrow to Tyrion. The recorded refinement checked S15 against the adjacent action. It separated signal giver from archer, inserted deployment between supply and damage, and limited the damage claim because S21 shows Stannis surviving and ordering a landing. The resulting variables preserve these distinctions throughout the explanation and calculation.
+
+The final mechanism description states that released wildfire carries ignition through the trap area and burns exposed vessels. Let $W$ denote supply under Tyrion's control, $T$ deployed fuel, $S$ his signal, $I$ Bronn's ignition, $B$ fleet exposure and $D$ severe fire losses. The complete scenario specifies
+\begin{equation}\label{eq:blackwater}
+ T=W,\qquad I=S,\qquad D=T\land I\land B.
+\end{equation}
+The deployment decision, a prepared archer and absence of substitute ignition are fixed background assumptions. The passages establish the depicted actions; the scenario supplies the stronger joint rule needed to test their absence. Under $\doop(I=0)$, fuel and exposure stay in place but $D=0$. Both complete battle scenarios still repel the assault through other modeled actions (Section \ref{sec:blackwater}). Generative interpretation supplies event distinctions and explanations\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend refinement checks their actors and scope; deterministic execution computes consequences with the mechanisms fixed.
+
+\section{Study Design and Narrative Material}\label{sec:design}
+\subsection{Television case studies}
+The application corpus comprises 41 episode pages and 924 scene containers from a single accessible, unofficial transcription collection \cite{screenscripts}. Containers can cover several locations and serve as retrieval units, rather than necessarily coherent causal episodes. Records preserve episode identifiers, passage boundaries, source URLs and content hashes. Dialogue and stage descriptions are interpreted in their surrounding context. This study uses television continuity throughout\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend a later report can support an earlier event without becoming its cause.
+
+Table \ref{tab:cases} defines the six endpoints. They span mobilization, betrayal, battle outcomes and a military departure. Their 69 variable records and 71 relationships include related events across cases\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the six interpretive case studies are not independent statistical samples. Each case has a partial mechanism graph, two functionally distinct complete scenarios and three questions selected before computing their answers. The four main application figures offer complementary explanatory content, while the full portfolio covers every attempted case.
+
+\begin{table}[htbp]
+\caption{Six television case studies and their principal explanatory mechanisms.}\label{tab:cases}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Case / endpoint & Outcome & Principal mechanism \\
+\midrule
+Stark-Lannister \newline \ep{S01E07} & Tywin orders Jaime's field deployment against the Riverlands & Allegation and detention connect to a dynastic response; a royal challenge is an alternative influence. \\
+Northern coalition \newline \ep{S01E09} & Robb's host crosses the Twins with Frey support & Mobilization supplies a host; negotiated commitments secure permission and assistance. \\
+Blackwater \newline \ep{S02E09} & Stannis's assault on King's Landing is repelled & A fire trap, a rear sortie and arriving relief provide interacting military routes. \\
+Red Wedding \newline \ep{S03E09} & Robb's leadership and accompanying host are destroyed at the Twins & Concealed preparation and guest presence converge in attacks on the hall and camp. \\
+Bolton campaign \newline \ep{S06E09} & The Stark coalition takes Winterfell from Ramsay & Encirclement, timely relief, pursuit and a gate breach connect the field battle to capture. \\
+Astapor \newline \ep{S03E04} & Daenerys departs with freed Unsullied after breaking the masters' immediate armed control & Command transfer enables military action\DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; }\DIFaddendFL freedom and the decision to remain define the departing force. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled material and experimental resources}
+The short story checks use frozen retellings and controlled adaptations. Reference equations and four intervention answers per controlled story were specified before generation and withheld from it. Appendix \ref{app:assessment} distinguishes generated outputs from the reference illustrations.
+An earlier controlled benchmark supplies a reference for intervention correctness. Its texts \DIFdelbegin \DIFdel{are }\DIFdelend \DIFaddbegin \DIFadd{were }\DIFaddend generated from 120 independently constructed SCMs by expressing their rules in explicit language. The split contains 24 development, 24 calibration and 72 held-out models. Four conditions supply complete mechanisms or omit intermediate, outcome or multiple rules. Queries test both determined and underdetermined outcomes under the stated compatible mechanism family. The generating equations and reference answers \DIFdelbegin \DIFdel{are }\DIFdelend \DIFaddbegin \DIFadd{were }\DIFaddend withheld from generation and repair feedback. The held-out set contains 1,080 questions, grouped by generating SCM throughout evaluation.
+
+Qwen3-14B-AWQ ran on an NVIDIA RTX 4090 with 24 GB VRAM. The application source passes used 17 requests and 36,659 generated tokens: summed request time was 7.9 minutes, within 31.5 minutes with the inference service running. The simple-story run used 18,814 generated tokens and 6.26 minutes of service time. These are inference timings, excluding subsequent model refinement and analysis. The application assistant's exact served build and token usage were unavailable; its generation route is recorded separately.
+
+\subsection{Controlled execution results}\label{sec:benchmark}
+Table \ref{tab:benchmark} compares direct answers with synthesis followed by execution on the same explicit rule texts. An \emph{identified} question has a single answer across the reference compatible functions. Accuracy is first calculated over eligible questions within each SCM and then averaged across SCMs. Thus the evaluation unit is the generating model, not an individual question. All 72 test SCMs contribute identified questions\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend 40 contribute identified questions that change the factual outcome. The 16 syntheses still unsuccessful after repair count as incorrect in the primary execution results.
+
+\begin{table}[htb]
+\caption{Model level intervention accuracy on explicit rule texts\DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{: }\DIFaddendFL changing questions require departing from the factual outcome.}\label{tab:benchmark}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\BenchmarkTable
+\end{table}
+
+The paired execution minus direct gain is \ExecutionGain{} percentage points, with a 95\% model level bootstrap interval of \ExecutionLower{} to \ExecutionUpper{} (5,000 paired resamples). The calculation uses unrounded model scores. Outcome-changing questions are especially informative: repeating the factual answer cannot solve a hypothetical change that alters the result. Factual carry-forward performs well overall because outcome preservation is common, yet fails on every changing question. Synthesis followed by execution reaches 80.0\% on that stratum, compared with 54.6\% for direct answers.
+This comparison supports the use of synthesized executable rules for controlled text reasoning. Single-model execution, alternative model execution and the full explanation pipeline have identical identified-answer accuracy, so the gain cannot be assigned to source weighting, rich descriptions or presentation. The benchmark is separate from the television interpretations and short-story checks; it evaluates neither the accuracy of the Game of Thrones mechanisms nor their effect on readers.
+
+
+
+\section{Game of Thrones: Results and Interpretation}\label{sec:results}
+\subsection{Blackwater: a resource becomes an implemented trap}\label{sec:blackwater}
+Possessing wildfire and implementing a coordinated trap make different contributions to the battle. Figure \ref{fig:blackwater} connects Tyrion's acquisition in \ep{S02E05} to deployment and ignition in \ep{S02E09}. The construction trace in Section \ref{sec:construction} explains how those distinctions emerged. Here the phrases ``Supplies fire trap,'' ``Signals the shot'' and ``Ignites the trap'' show why control of a resource, coordination and physical action belong at different points in the explanation.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{blackwater_mechanism.pdf}
+\caption{\BlackwaterCaption}\label{fig:blackwater}
+\end{figure}
+
+Equation \ref{eq:blackwater} gives the joint mechanism behind the three incoming arrows to fleet damage. Fuel supplies combustible material, ignition activates it, and exposed ships are the objects damaged. With deployment and archer readiness fixed, supply and signal propagate through distinct implementation steps. Neither a signal without fuel nor fuel without ignition produces the represented damage. The equation makes those complementary roles explicit without collapsing the two actors into a single action.
+
+\begin{samepage}
+Fleet damage is distinct from repelling the assault: Stannis survives and continues the attack. The full map therefore includes Tyrion's rear sortie and the later relief force. Preventing Bronn's ignition removes the depicted fire losses but leaves the final assault repelled in both scenarios when the other represented actions occur. Removing relief separates them. One requires relief together with a holding action; the other permits naval attrition and the sortie jointly to substitute. These explicit alternatives locate the assumption behind the final battle answer. The map traces a local tactical contribution without equating it with the whole victory.
+\par
+\end{samepage}
+
+\subsection{The Red Wedding: preparation meets attendance}
+The Red Wedding map separates the motivation to betray from protection for the betrayer, the presence of the victims and preparation to attack them. The material connects the replacement marriage arrangement in \ep{S03E06}, the wedding in \ep{S03E09}, and the retrospective discussion of protection in \ep{S03E10}. In Fig. \ref{fig:red}, that later report supports an interpretation of earlier assurances\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the model places the assurances before the attack.
+Let $G$ be Walder Frey's grievance, $A$ Tywin's assurances, $T$ prepared attackers, $N$ acceptance of the replacement marriage, $H$ the promise of guest safety, $P$ the coalition's presence at the wedding, and $X$ the hall ambush. One scenario specifies $T=G\land A$, $P=N\land H$ and $X=T\land P$. A second replaces the preparation rule by $T=A$. The first interpretation makes grievance and protection complementary; the second allows strategic protection to sustain preparation without the represented grievance.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{red_wedding_mechanism.pdf}
+\caption{\RedWeddingCaption}\label{fig:red}
+\end{figure}
+
+The edge about risk concerns \emph{Frey's perceived risk when betraying Robb}. Assurances can reduce anticipated retaliation and thereby support preparation. They are distinct from the guest-safety promise that encourages the intended victims to remain. Likewise, a grievance can motivate retaliation without itself placing the victims within reach. ``Prepares concealed attack'' and ``Puts leaders within reach'' converge on the ambush, exposing the interaction between capability and opportunity.
+
+\begin{samepage}
+Removing grievance prevents the final modeled destruction in the first scenario but not the second. Removing assurances prevents it in both. These answers follow from the preparation rules with downstream attack success held fixed. The complete case connects the hall ambush and attack on the camp to the destruction of Robb's leadership and accompanying host, rather than all northern resistance. The map lets a reader distinguish an explanation based on motivation from one based on strategic protection, while inspecting the same attendance and attack mechanisms in both.
+\par
+\end{samepage}
+
+\subsection{Winterfell: relief and an obstruction to advance}
+The Winterfell comparison asks whether relief matters independently or because it removes an obstruction. The outcome is capture of the castle by the end of \ep{S06E09}. Figure \ref{fig:bolton} links the field mechanism to three intervention answers. Its variables distinguish Jon's exposed advance $J$, a ready Bolton shield force $S$, encirclement $E$, Sansa's arrangement of assistance $A$, available Vale cavalry $V$, timely relief $R$, and encirclement persisting into the advance stage $H$. The rules are $E=J\land S$, $R=A\land V$ and $H=E\land\neg R$.
+Relief inhibits persistence, not the earlier formation of the encirclement. This preserves the distinction between creating the trap and disrupting it. Evidence comes from \ep{S06E09}; Sansa's arrangement also uses surrounding material and the retrospective discussion in \ep{S06E10}.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{bolton_mechanism_interventions.pdf}
+\caption{\BoltonCaption}\label{fig:bolton}
+\end{figure}
+
+The scenario comparison concerns what happens next. Let $G$ denote an available Stark field force and $P$ its effective pursuit and advance. The \emph{relief-required} scenario uses $P=G\land R\land\neg H$; the \emph{untrapped-advance} scenario uses $P=G\land\neg H$. In the full model, a gate breach $K$ requires both $P$ and an available Wun Wun $W$, so $K=P\land W$; capture $Y$ follows $Y=K\land P$. All these later mechanisms remain fixed between interventions within each scenario.
+
+\begin{samepage}
+Removing timely relief alone leaves the encirclement persistent and prevents capture in both scenarios. Removing Rickon's use as bait alone prevents the modeled exposed advance and still permits capture. The joint intervention removes both bait and relief. Under the bait to advance rule, no trap forms, so $H=0$. The relief required model nevertheless gives $P=0$ and no capture\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the untrapped advance model gives $P=1$ and capture, with other inputs unchanged. This isolates the extra assumption that relief is required even when there is no encirclement to remove.
+\par
+\end{samepage}
+
+\subsection{Astapor: authority, force and voluntary service}
+Obtaining command, breaking armed control and gaining voluntary service are different events in the Astapor map. Figure \ref{fig:astapor} follows the bargain in \ep{S03E03} through the departure in \ep{S03E04}. Its outcome combines the breaking of the masters' immediate armed control with departure of a freed force. Separating these steps explains more than a single claim that Daenerys obtains an army.
+Let $O$ be the dragon offer, $B$ the accepted bargain and $C$ command transfer. In panel (a), $B=O$ and $C=B$ retain the counterparties' observed acceptance and implementation as scenario assumptions. In panel (b), $Q$ is the order against the masters and $U$ defeat of their guards, with $U=C\land Q$. Authority provides access to an obedient force, while the order directs that force toward the particular action. Keeping these nodes separate distinguishes having command from exercising it.
+
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{astapor_overview.pdf}
+\caption{\AstaporCaption}\label{fig:astapor}
+\end{figure}
+
+The parallel dragon route distinguishes the Dracarys order $D$ and the killing of Kraznys by fire $F$, using $F=D$. Let $S$ denote the masters' immediate armed control being broken. The combined-force scenario specifies $S=U\land F$\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the alternative specifies $S=U$. Both reproduce the represented events. Preventing the fire strike therefore separates them, whereas withholding the order against the masters prevents the departure outcome in both. The causal question is whether the successful ground action would suffice within this boundary, not whether the depicted dragon attack occurred.
+Finally, let $E$ be emancipation with permission to leave, $R$ the troops' decision to remain, and $Y$ departure with a freed army. The scenario uses $R=E\land S$ and $Y=S\land E\land R$. The first rule assumes the observed willingness to stay persists when freedom and immediate security are present; it is not a general law that emancipation produces loyalty. The distinct decision node preserves the meaning of voluntary service even in this simplified deterministic scenario. The outcome ends at departure, excluding subsequent governance of Astapor. The map traces how institutional authority enables military action while keeping freedom and continued service separate.
+
+\subsection{What the portfolio establishes}
+Across the six cases, the maps distinguish immediate actions from resources, permissions, beliefs and longer lived conditions. The northern coalition case, for example, keeps assembling a force separate from securing its crossing and Frey support (\DIFdelbegin \DIFdel{Frey is a group in the narrativeas others are mentioned}\DIFdelend \DIFaddbegin \DIFadd{House Frey is one of the narrative's factions}\DIFaddend ). The Stark-Lannister case records an allegation about the dagger as information acting on decisions, rather than treating the allegation's content as established fact. These distinctions make different points in an explanation available for inspection.
+All 18 selected application questions were executed in both complete scenarios\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend six, one per case, have different outcomes across those scenarios. The remaining twelve agree within the selected pair. The broader partial families admit both outcome values for every question because many unobserved functional rows were intentionally left unconstrained. \DIFaddbegin \DIFadd{Thus none of these 18 questions is identified by the encoded evidence alone; definite answers depend on the added scenario assumptions. }\DIFaddend These results locate two different tasks: interpreting a mechanism and fully encoding its hypothetical behavior. The complete scenarios expose consequential assumptions\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend the conservative families show what follows from the weaker encoded constraints alone. Their unresolved answers need not indicate either a misunderstanding of the story or uncertainty inherent in every supporting passage. Agreement within a selected scenario pair is accordingly a sensitivity result, not identification over the broader family.
+
+
+
+
+\section{Discussion and Practical Applications}
+The maps connect interpretation to consequences at a level where disagreements can be examined. A reader can trace an arrow to its supporting passage, distinguish a resource from its use, and inspect the joint rule governing an outcome. Alternative rules make differences between explanations concrete, as the Winterfell comparison demonstrates.
+This organization supports concrete uses in teaching and narrative analysis. Readers can compare interpretations at a particular mechanism. Editors can inspect whether a claimed consequence has an intervening action or merely follows it in time. A classroom exercise can change a contextual condition and explain why the same action matters differently. The contrast between low and already reachable water illustrates the audience-oriented question emphasized in explanation research: why this outcome instead of an alternative \cite{miller2019}. The ability to inspect and propose a correction to a rule also connects to Explanatory Debugging \cite{kulesza2015}. These are illustrated capabilities; reader performance has not been measured.
+The short story reassessment separates interpretation from formalization. The controlled Humpty and Wolf outputs expressed all reference joint rules correctly in prose, and Crow expressed three of four. Yet their encodings left behavior unspecified, and Wolf wrongly recorded a timely response. Useful concepts, incomplete equations and genuine factual errors therefore coexist. Direct answers were correct on all twelve questions, while none of the six first attempt models met executable acceptance. Those generation results remain distinct from the author reference maps and refined application models.
+
+The application uses one \DIFdelbegin \DIFdel{dependent transcription family, with source interpretations assessed by the construction assistant rather than independent adjudicators}\DIFdelend \DIFaddbegin \DIFadd{unofficial transcription collection without independent corroboration. The same Codex assistant constructed and assessed the final mechanisms; no independent human annotation was performed}\DIFaddend . Boolean contrasts and fixed backgrounds simplify strategic and institutional processes. \DIFaddbegin \DIFadd{They do not represent degrees of belief, resource levels or gradual change. Future work should evaluate multivalued or continuous variables and probabilistic mechanisms, with additional evidence to constrain them. }\DIFaddend The conclusions concern conditional scenarios, not causal probabilities or general narrative understanding. Independent \DIFdelbegin \DIFdel{assessment of }\DIFdelend \DIFaddbegin \DIFadd{human assessment against the aired episodes would test }\DIFaddend event, directional and functional support\DIFdelbegin \DIFdel{would test the interpretations}\DIFdelend . Asking readers to locate the assumption behind a changed answer would test explanatory value separately from computational consistency, following the distinction between functional and user validation in Explainability Fact Sheets \cite{sokol2020}.
+
+\DIFaddbegin \DIFadd{No comparison with Li et al. }\cite{li2025} \DIFadd{or Koupaee et al. }\cite{koupaee2025} \DIFadd{was run on these cases. A future comparison should hold passages, outcome scopes and questions fixed and assess source support and intervention correctness to isolate what executable joint mechanisms add to narrative causal graphs.
+}
+
+\DIFaddend \section{Conclusion}
+Generative interpretation supplies meaningful events, contextual distinctions and candidate mechanisms\DIFaddbegin \DIFadd{; }\DIFaddend structural modeling makes their joint implications executable. The Crow example shows how an action's importance depends on an alternative route. Six Game of Thrones cases connect interacting decisions, resources and opportunities to particular military and political outcomes. Their maps distinguish mechanisms that a chronological summary can compress, while scenario comparisons expose assumptions responsible for different answers. Connecting passages \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend readable causal descriptions on graphs with fixed structural functions gives readers an account they can trace, question and revise, with a clear relationship between evidence, interpretation and computation.
+
+\section*{Declaration on Generative AI}
+Generative AI tools, including OpenAI Codex, assisted manuscript preparation, language editing, coding, figure preparation and consistency checking. Their use in the research method is described in Section \ref{sec:method} for the software implementation. The authors are responsible for the scientific content and final manuscript.
+\label{sec:main-end}
+\clearpage
+\bibliographystyle{abbrv}
+\bibliography{references}
+\clearpage
+\appendix
+
+\section{Humpty Dumpty: Damage and Repair}\label{app:humpty}
+The controlled reference retelling specifies a fall and damage, followed by an unsuccessful attempt by the king's helpers. It does not identify Humpty as an egg. Let $F$ denote falling, $D$ initial damage, $A$ a repair attempt, $E$ availability of an effective method, $R$ successful repair and $Y$ remaining damage. The added rules are
+\begin{equation}\label{eq:humpty}
+ D=F,\qquad R=D\land A\land E,\qquad Y=D\land\neg R.
+\end{equation}
+The factual inputs $F=A=1$ and $E=0$ give $D=Y=1$ and $R=0$. Figure \ref{fig:humpty} separates trying to repair from having an effective method and actually succeeding. With the attempt retained, $\doop(E=1)$ gives $R=1$ and $Y=0$. Jointly making a method available and preventing the attempt gives $R=0$ and $Y=1$. Availability and implementation are complementary in this adaptation.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{humpty.pdf}
+\caption{\HumptyCaption}\label{fig:humpty}
+\end{figure}
+
+Failure by the depicted helpers establishes an unsuccessful repair at the endpoint, not the impossibility of every possible repair. The controlled sentences introduce the explicit success rule; the natural retelling leaves that counterfactual open. Keeping attempted repair, effective repair and remaining damage distinct prevents the observed failure from silently becoming permanent irreparability.
+
+\clearpage
+\section{The Boy Who Cried Wolf: Warning and Credibility}\label{app:wolf}
+This controlled reference retelling distinguishes earlier false alarms from a new warning about a real wolf. Let $F$ denote the earlier false alarms, $L$ loss of credibility, $W$ a real wolf appearing, $N$ the new warning, $V$ timely village response and $H$ harm to the flock. The adaptation explicitly stipulates
+\begin{equation}\label{eq:wolf}
+ L=F,\qquad N=W,\qquad V=N\land\neg L,\qquad
+ H=W\land\neg V.
+\end{equation}
+The background fixes the opportunity to warn and the effectiveness of timely help. With $F=W=1$, the boy warns, credibility is absent, villagers do not respond in time, and the flock is harmed. The boy's death is not an event in the specified story.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=\linewidth]{wolf.pdf}
+\caption{\WolfCaption}\label{fig:wolf}
+\end{figure}
+
+Preventing the earlier false alarms, $\doop(F=0)$, restores credibility and yields timely help, so $H=0$. The joint intervention $\doop(F=0,N=0)$ also prevents the new warning, giving $V=0$ and $H=1$. Figure \ref{fig:wolf} keeps disbelief distinct from silence: a credible boy who does not warn provides no trigger for the stipulated response. Guaranteed prevention of harm belongs to the adaptation's added rule, rather than being inferred from the natural tale's unhappy outcome.
+
+\clearpage
+\section{Assessment of the Short-Story Generations}\label{app:assessment}
+None of the six first-attempt models met strict executable acceptance, including after structural normalization. All contained relevant events and relationships. Table \ref{tab:stories} separates supported factual assertions and correctly expressed rules from accepted execution. These assistant reassessment judgments concern semantic correspondence, not literal wording. The three stories, rather than their individual questions or variables, are the descriptive units.
+
+\begin{table}[htbp]
+\caption{Semantic content and executable completeness of the unmodified controlled-story generations.}\label{tab:stories}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Story & \shortstack{Supported\\facts} & \shortstack{Correct prose\\rules} & \shortstack{Executable\\acceptance} & \shortstack{Direct\\answers} \\
+\midrule
+Humpty & 6/6 & 3/3 & No & 4/4 \\
+Wolf & 5/6 & 4/4 & No & 4/4 \\
+Crow & 8/8 & 3/4 & No & 4/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The controlled Humpty generation correctly says that repair succeeds exactly when damage, an attempt and an effective method coincide. Its alternative variable names are harmless; an edge making damage a prerequisite for attempting repair needs substantive clarification because the stated prerequisite concerns success. The Wolf generation distinguishes distrust, a new warning, response and harm and correctly describes their joint rules, but records timely response as occurring when the controlled story says it does not. The Crow generation correctly distinguishes initially reachable water from water raised by stones, but adds an intact-pitcher prerequisite to stone addition itself. That changes intermediate behavior when stones are available and the pitcher is not intact, even though the drinking outcome remains zero in that configuration.
+
+Across eleven controlled joint descriptions, nine are compatible with but not entailed by their partial encodings. Two, both in Wolf, conflict with the wrongly recorded response state. Missing encoding in an explicitly specified story is therefore different from uncertainty in its source. A post hoc diagnostic projection retaining supplied rows finds two of Crow's four answers determined and correct, with the other two unresolved. It leaves all four Humpty questions unresolved; Wolf includes one definitely wrong answer. These projections are separate partial-model analyses, not replacements for the original unavailable executed answers. All twelve direct answers and all twelve author-reference executions match the frozen reference answers.
+
+The natural outputs capture useful qualitative content: Humpty's fall and attempted repair, Wolf's loss of credibility and ignored warning, and Crow's rise-to-reach-to-drink sequence. Their supported factual counts are 4/6, 8/8 and 8/8 respectively. Natural Humpty introduces unsupported irreversible damage, whereas the other two preserve gaps about protective help and a leaking pitcher. Equivalent terminology and short causal phrases are assessed in context. Explicit necessity or sufficiency claims still require the quantified behavior they assert. No substantive correction to an archived generation is counted as an initial generation success.
+
+\clearpage
+\section{Partial Functions and Coverage}\label{app:uncertainty}
+For a fixed graph and finite domains, let $E$ be the evidence and $A$ the additional assumptions. If $C_i(E)$ and $C_i(A)$ are the corresponding local constraints, the admissible functions for event $i$ are
+\begin{equation}\label{eq:family}
+ \mathcal F_i(E,A)=\{f_i: f_i\text{ satisfies }C_i(E)\text{ and }C_i(A)\}.
+\end{equation}
+Let $\mathcal M(E,A)$ contain the combinations consistent with all established factual states. For a query $q$ and fixed factual background $u^*$, the outcome set for target $Y$ is
+\begin{equation}\label{eq:outcomes}
+ \mathcal Y(q)=\{Y_{M,q}(u^*): M\in\mathcal M(E,A)\},
+\end{equation}
+where $Y_{M,q}(u^*)$ is obtained by replacing only the equations targeted by $q$ in model $M$. A singleton identifies the answer within this family only when exhaustive evaluation or a valid bound establishes that no other outcome is possible. It says nothing about omitted variables or alternative boundaries.
+
+The broad application families fix observed input-output configurations and leave other rows unknown. They may include locally inactive parent links despite qualitative directional support; they are conservative sets of functions, not complete translations of everything the passages imply. Each application mechanism has at most three parents, allowing all local Boolean tables to be considered. Global products range from 65,536 to 8,388,608 functions, so joint search stops at 512 candidates. Every reported broad outcome set is nevertheless certified as $\{0,1\}$: compatible witnesses attain both possible values of the binary target. A complete enumeration is unnecessary to establish that particular set. The two named complete scenarios per case add stronger assumptions and do not exhaust this family.
+
+For formal prose checking, necessity of a positive input requires output zero in every row where that input is zero; sufficiency requires output one in every row where it is one. Exact conjunction and inhibition assertions require their complete stated truth conditions. The retained targeted mutations change a conjunction to disjunction, remove a necessary input or reverse inhibition, and the corresponding quantified checks detect the contradictions. An informal statement that a factor helps does not receive one of these stronger translations without an explicit interpretive justification.
+\label{sec:appendices-end}
+\end{document}
