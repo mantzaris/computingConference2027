@@ -2,6 +2,8 @@
 
 **[Clean paper: main-cameraready.pdf](main-cameraready.pdf)** — 22 pages.
 
+**[Camera-ready source ZIP: main-cameraready-source.zip](main-cameraready-source.zip)** — includes the clean LaTeX source, bibliography (`.bib` and `.bbl`), captions, benchmark table, seven figure PDFs, conference class/style files and `README_SOURCE.txt` with standalone compilation instructions. The 16-file archive was extracted and compiled independently to 22 pages; its text matches the clean PDF after the same PDF processing. The manuscript and existing PDFs are unchanged.
+
 **[Marked diff: main-cameraready-diff.pdf](main-cameraready-diff.pdf)** — 23 pages, with blue underlining for additions and red strikeout for deletions. The extra page comes from displaying both versions of revised text.
 
 The baseline is [`../paper/final/manuscript.tex`](../paper/final/manuscript.tex), corresponding to the existing `GoT-war_final_paper.pdf`. The revised source is [`main-cameraready.tex`](main-cameraready.tex). [`changes.patch`](changes.patch) provides the exact source diff.

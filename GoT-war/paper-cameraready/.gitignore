@@ -7,3 +7,6 @@
 *.blg
 *.fls
 *.fdb_latexmk
+
+# Specifically requested clean camera-ready source archive.
+!main-cameraready-source.zip
