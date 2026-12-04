@@ -1,0 +1,265 @@
+--- manuscript/main.tex
++++ paper-cameraready/main-cameraready.tex
+@@ -66,14 +66,14 @@
+ candidate models. Robust selection balances average and worst environment scores.
+ An anchored ensemble combines complete intervention distributions while penalizing
+ departure from the initial model. In a six method comparison on 15 independent
+-five variable systems, disturbance guided repair achieves the lowest mean
+-sliced Wasserstein error, with 0.106, while ensembles reduce observed harmful
++five variable systems, disturbance-guided repair achieves the lowest mean
++sliced-Wasserstein error, with 0.106, while ensembles reduce observed harmful
+ conditions from eight to one out of 60 at an error of 0.130. Tests on 45 additional
+ systems reveal a weaker advantage as graph size increases. At 100 variables,
+-single graph repair retains the initial model and the ensemble improves prediction
++single-graph repair retains the initial model and the ensemble improves prediction
+ only slightly. Two physical applications change the ranking. Ridge performs best
+-on a light tunnel polarizer task, whereas flexible mechanisms improve wind tunnel
+-intervention contrast prediction. Randomized wind tunnel measurements also expose
++on a light tunnel polarizer task, whereas fixed-graph flows improve wind tunnel
++intervention contrast prediction without a demonstrated benefit from diagnostic priorities. Randomized wind tunnel measurements also expose
+ a missing hatch pathway and under covering predictive intervals. These findings
+ separate predictive usefulness from graph interpretation and show why repairs
+ should be evaluated against an inexpensive initial model, explicit harm criteria
+@@ -90,12 +90,12 @@
+ depends on both the mechanisms and their produced graph. Flexible conditional densities
+ cannot compensate for every missing pathway produced, and a plausible graph need not
+ predict interventions accurately.
+-Given an imperfect directed acyclic graph (DAG) and the limited intervention data, which
+-changes deserved fittings, and question 'should they replace the initial model'?
++Given an imperfect directed acyclic graph (DAG) and limited intervention data,
++which changes merit fitting? Should their predictions replace those of the initial model?
+ Search can introduce harmful changes under new interventions. Average gain,
+ deterioration and computation therefore require separate assessment.
+ 
+-Our first contribution is disturbance guided repair evaluated on independent
++Our first contribution is disturbance-guided (diagnostic) repair evaluated on independent
+ intervention predictions and matched fitting budgets. Inverse flows reveal
+ variation unexplained by modeled parents. Dependence and distribution changes
+ in these disturbances prioritize edits, while a prediction score selects the moves.
+@@ -108,7 +108,7 @@
+ Our third contribution connects controlled comparisons to larger graphs,
+ contrasting topologies and two physical applications. Diagnostic repair leads
+ on small systems, while ensembling trades accuracy for fewer harms. At 100
+-nodes, active single graph repair disappears. In a wind tunnel, randomized
++nodes, active single-graph repair disappears. In a wind tunnel, randomized
+ pressure responses expose a missing hatch pathway. The findings distinguish
+ predictive benefit from structural interpretation.
+ 
+@@ -137,7 +137,7 @@
+ Interventions can refine the structural distinctions available from observational
+ data \cite{hauser2012}. Continuous structure learning introduces differentiable
+ acyclicity constraints \cite{zheng2018}. Differentiable Causal Discovery from Interventional Data (DCDI) shares intact
+-neural mechanisms and includes a flow variant
++neural mechanisms and includes a deep sigmoidal flow (DSF) variant
+ \cite{brouillard2020}. Our bounded discovery adaptation is followed by common flow
+ refitting. Unlike repair, it receives no imperfect prior graph. Residual
+ independence and environmental invariance also have established roles in causal
+@@ -146,7 +146,7 @@
+ 
+ \subsection{Priors and predictive reliability}
+ Causal Modelling Agents combine language model graph proposals, deep structural
+-models and iterative amendment \cite{abdulaal2024}. ABAPC-LLM integrates fallible
++models and iterative amendment \cite{abdulaal2024}. Li and Russo's approach integrates fallible
+ semantic constraints with available statistical evidence and studies memorization controls
+ \cite{li2026}. CauScientist, a preprint, already combines hybrid initialization,
+ proposed edits and intervention aware verification \cite{peng2026}. Combining
+@@ -157,7 +157,7 @@
+ Worst case risk criteria motivates the protection beyond average performance
+ \cite{hashimoto2018}. Our mean/max rule uses a finite calibration set, rather than
+ a distributional uncertainty set. Predictive stacking motivates combining entire
+-distributions \cite{yao2018}. We fit a small mixture with the energy score
++distributions \cite{yao2018}. We fit a small mixture with the energy score (ES)
+ \cite{gneiting2007} and an explicit initial model penalty. This is neither
+ the Bayesian 'leave one out' stacking nor a posterior over causal graphs. The penalty
+ also changes the strictly proper score's optimization target.
+@@ -204,11 +204,11 @@
+ Here $\bar I_e$ denotes nontarget variables and $\mathcal E$ the partition's
+ environments. Stochastic assignments follow the specified joint law they have.
+ Uniform sampling of eligible environments and their rows estimates each node's
+-loss. Fits use Adam weight decay $10^{-5}$ and separate early stop observations.
++loss. Fits use adaptive moment estimation (Adam) with weight decay $10^{-5}$ and separate early stop observations.
+ Diagnostics do not modify this loss.
+ Canonical parent set caching makes each fit independent of the search route.
+ An edit refits only mechanisms with changed parents. All others remain intact.
+-Grouped GPU execution keeps separate parameters and stopping states.
++Grouped graphics processing unit (GPU) execution keeps separate parameters and stopping states.
+ 
+ \subsection{Disturbance priorities and the candidate bank}
+ We infer disturbances on search observations and ask where the fitted mechanisms
+@@ -272,7 +272,7 @@
+ \end{figure}
+ 
+ \subsection{Average and robust selection}
+-This average score repair selects from the bank using the mean calibration score,
++Diagnostic repair selects from the bank using the mean calibration score,
+ requiring an improvement of $\epsilon$ relative to $G_0$. It does not simply return
+ the search incumbent. Robust selection compares each calibration environment
+ with the same environment under $G_0$,
+@@ -308,9 +308,8 @@
+ \end{aligned}
+ \label{eq:mixture}
+ \end{equation}
+-Distances use training standardized nontarget outcomes. Vector $a$ and matrix
+-$B$ contain a component to observation and a component to component mean distances,
+-equally weighted across environments. Fixed 512-sample component draws permit
++Distances use training standardized nontarget outcomes. Vector $a$ contains mean component-to-observation distances; matrix
++$B$ contains mean component-to-component distances. Both average environments equally. Fixed 512-sample component draws permit
+ deterministic optimization, checked against a development simplex grid of step
+ $0.005$. Unpenalized and uniform mixtures are supplementary controls.
+ 
+@@ -319,7 +318,7 @@
+ adjacency matrix, and weights combine predictions but not causal posterior beliefs.
+ 
+ \subsection{A common audit}
+-After calibration, each of the procedure will receive one comparison with fixed-$G_0$ flows
++After calibration, each of the procedures will receive one comparison with fixed-$G_0$ flows
+ on a separate audit partition. It passes only if its mean intervention distance
+ is at most $1.05W_0+0.001$ and its normalized negative log likelihood is at most
+ the initial value plus $0.05$. Rejection returns $G_0$ without trying another
+@@ -331,7 +330,7 @@
+ would describe a different model.
+ 
+ \subsection{Prediction and harmful changes}
+-The synthetic primary endpoint is a joint non-target sliced-Wasserstein error at
++The synthetic primary endpoint (T2) is a joint nontarget sliced-Wasserstein error at
+ new intervention settings. For empirical distributions $P,Q$ on $q$ standardized
+ outcomes, unit projection directions $v_r$ and quantile functions $F^{-1}$, the
+ executed approximation and harm indicator are
+@@ -357,7 +356,7 @@
+ 
+ The wind tunnel primary endpoint instead targets measured actuator effects. For
+ target $t$, acquisition $r$ and engineering outcome $j$, let $\widehat\delta_{trj}$
+-be the generated high from -low mean and $\delta_{trj}$ the recorded contrast.
++be the generated high-minus-low mean contrast and $\delta_{trj}$ the recorded contrast.
+ With fitting standard deviation $s_j$, it is
+ \begin{equation}
+  C=\frac{1}{3}\sum_{t=1}^{3}\frac{1}{|\mathcal R_t|}
+@@ -370,7 +369,7 @@
+ $\mathcal R_t$ contains the reserved acquisitions for that target, and $\mathcal O$
+ contains two current and three pressure outcomes. Nuisance commands are fixed
+ within each randomized contrast. This error is not numerically comparable to
+-the synthetic sliced Wasserstein error. Wind tunnel harm remains a secondary
++the synthetic sliced-Wasserstein error. Wind tunnel harm remains a secondary
+ distributional check using the threshold in Eq.~\ref{eq:evaluation}, applied per
+ reserved acquisition relative to fixed flows.
+ 
+@@ -385,8 +384,8 @@
+ for synthetic systems and $1$ for the wind tunnel.
+ 
+ DCDI-DSF plus common flows (M2) discovers a graph without $G_0$, then refits the common
+-spline mechanisms. Its official deep sigmoidal flow density is used with a bounded
+-CUDA optimization adaptation. Thresholding and removal of the weakest offending
++spline mechanisms. Its official DSF density uses a bounded optimization adaptation in
++Compute Unified Device Architecture (CUDA). Thresholding and removal of the weakest offending
+ edges enforce acyclicity and the common indegree limit. We distinguish valid
+ projected predictions from optimizer convergence and from native DCDI.
+ 
+@@ -453,8 +452,8 @@
+ The wind tunnel study asks how fan duty and hatch opening affect pressure,
+ speed and current. We audited \nolinkurl{wt_walks_v1} and
+ \nolinkurl{wt_validate_v1}, using actual measurements and protocols. The model
+-contains eleven quantities: two fan duty fractions, hatch angle, two speeds in
+-rpm, two currents in amperes, three pressures relative to ambient in pascals,
++contains eleven quantities: two fan pulse-width modulation (PWM) duty fractions, hatch angle, two speeds in
++revolutions per minute (rpm), two currents in amperes, three pressures relative to ambient in pascals,
+ and ambient pressure. Pressure is not airflow. Sensor reference voltages are not
+ motor supply voltages, so current is not converted to power. Microphone
+ oversampling differs between training and validation, precluding a compatible
+@@ -500,7 +499,7 @@
+ Discovery and refitting costs are separate. Matched repair comparisons use
+ completed prefixes, reporting achieved work.
+ 
+-Synthetic 95\% intervals use 2,000 family stratified SCM cluster resamples,
++Synthetic 95\% confidence intervals (CIs) use 2,000 family stratified SCM cluster resamples,
+ retaining all paired conditions. Paired sign randomization tests use Holm
+ correction \cite{holm1979} over fifteen main method pairs for five-node systems
+ and 24 declared contrasts for scaling. They assume exchangeability of paired
+@@ -783,10 +782,10 @@
+ gains, when conservative combination limits deterioration and when retaining
+ the initial model offers better computational value.
+ 
+-Disturbance-guided repair achieves the strongest average prediction in the
+-principal small-system comparison. Its benefit under limited fitting budgets
+-supports using inferred disturbances to direct computation toward promising
+-structural changes. Anchored ensembling extends predictive combination
++Disturbance-guided repair's clear average advantage is confined to fifteen
++five-node synthetic systems, five per mechanism family. Within this comparison,
++its benefit under limited fitting budgets supports using inferred disturbances
++to prioritize structural changes. Anchored ensembling extends predictive combination
+ \cite{gneiting2007,yao2018} by explicitly penalizing departure from the initial
+ model. It reduces observed harmful conditions from eight to one out of 60,
+ at some cost in average accuracy. This provides an empirical basis for treating
+@@ -797,10 +796,12 @@
+ The physical applications demonstrate why these distinctions matter beyond
+ controlled benchmarks. Fixed-graph flows reduce wind-tunnel intervention-contrast
+ error by approximately 56\% relative to ridge on the same starting graph,
+-supporting the practical value of flexible generative mechanisms. Yet ridge
+-performs best on the light-tunnel polarizer task, and diagnostic repair provides
+-little advantage over random repair in the wind tunnel. These findings identify
+-a useful deployment principle. The value of mechanism flexibility and the value
++supporting the practical value of flexible generative mechanisms. Ridge performs best on the light-tunnel polarizer task. In the wind tunnel,
++diagnostic and random repair are nearly tied (0.331 versus 0.332), while the
++capped DCDI-DSF baseline has the lowest observed error (0.220). These results
++do not demonstrate a benefit from disturbance-guided priorities on real data.
++The wind-tunnel evidence supports flexible fixed-graph mechanisms more strongly
++than graph repair. The value of mechanism flexibility and the value
+ of structural search should be established separately for the application.
+ 
+ The wind-tunnel graph also illustrates how experimental evidence can make a
+@@ -820,7 +821,8 @@
+ score may obscure local improvements. Subsampled diagnostics and limited
+ candidate exploration may also restrict repair. These explanations remain
+ untested, but motivate scale-adjusted acceptance rules, richer diagnostics
+-and more effective structural moves. Ensemble generation also carries a cost,
++and more effective structural moves. Future work should test these changes
++against both structural recovery and intervention prediction. Ensemble generation also carries a cost,
+ taking 19.96 seconds compared with 0.62 seconds for diagnostic repair at
+ identical sample counts. These shared-device timings include worker contention
+ and should be interpreted as workflow costs rather than isolated hardware
+@@ -848,21 +850,19 @@
+ prediction through disturbance-guided graph repair and conservative use of
+ candidate models. Diagnostic repair delivers the lowest average error in the
+ principal small-system comparison, while anchored ensembling substantially
+-reduces observed harmful changes. Together, these results establish a practical
+-accuracy and deterioration tradeoff when updating an uncertain causal model.
++reduces observed harmful changes. This accuracy and deterioration tradeoff is demonstrated
++within that small-system comparison.
+ 
+ Evaluation across larger graphs and two physical applications clarifies where
+ these benefits hold and where further development is needed. Flexible
+ generative mechanisms improve wind-tunnel effect prediction, while randomized
+ measurements expose an important pathway missing from the fitted graph.
+ At larger scales, retaining the initial model can offer better computational
+-value than continued search. The central contribution is an approach that
+-connects predictive improvement with explicit checks on deterioration, cost
+-and experimental interpretation, providing a foundation for more dependable
+-generative causal models.
++value than continued search. The evidence supports flexible mechanisms on the initial graph in the wind
++tunnel; it does not establish a general advantage of graph repair.
+ 
+ \section*{Declaration on Generative AI}
+-Generative AI assisted code development, and the workflow execution with remote the GPU.
++Generative artificial intelligence (AI) assisted code development and remote GPU workflow execution.
+ It supported the language editing of the paper's draft.
+ Human authors retain responsibility for
+ the methods, interpretation and final manuscript.
+@@ -876,7 +876,7 @@
+ 
+ \subsection*{Implementation and resource details}
+ Spline mechanisms use eight bins, linear tails beyond magnitude five and two
+-width-64 SiLU hidden layers. The positive final scale is $0.05$ plus a softplus
++width-64 sigmoid linear unit (SiLU) hidden layers. The positive final scale is $0.05$ plus a softplus
+ output. Adam uses learning rate $0.001$, batch size 256 and coupled weight decay
+ $10^{-5}$. The latter adds the gradient of
+ $\tfrac12 10^{-5}\|\theta_j\|_2^2$ during fitting, but is not added to the graph
+@@ -898,8 +898,8 @@
+ marginals in the wind tunnel. Auxiliary command-root fits reuse fitting rows
+ with all physical-node losses masked, and are always replaced at generation.
+ 
+-DCDI-DSF uses two width-64 leaky-ReLU hidden layers and two sigmoidal-flow
+-layers of width eight. The adapted augmented-Lagrangian optimizer uses RMSprop
++DCDI-DSF uses two width-64 leaky rectified linear unit (ReLU) hidden layers and two sigmoidal-flow
++layers of width eight. The adapted augmented-Lagrangian optimizer uses root mean square propagation (RMSprop)
+ at learning rate $0.001$, batch size 256 and adjacency threshold $0.5$.
+ The controlled and scaling step cap is 60,000, versus 40,000 for the wind tunnel.
+ Known perfect-intervention targets mask their density terms. No convergence

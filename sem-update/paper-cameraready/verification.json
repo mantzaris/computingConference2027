@@ -1,0 +1,102 @@
+{
+  "baseline": "manuscript/main.tex",
+  "baseline_commit": "e95887f",
+  "baseline_sha256": "cb6e5ea9563706b5637b556fef486017cd6c188c3f356401c44d6ad39931ad8a",
+  "source_sha256": "c9cb51a76935c86d3a47712fb6546920ef5aed7aceb37925570c86281c8fede3",
+  "original_files_unchanged": true,
+  "protected_content_unchanged": [
+    "preamble",
+    "identity",
+    "keywords",
+    "headings",
+    "inline_math",
+    "equations",
+    "tables",
+    "figures",
+    "citations",
+    "bibliography"
+  ],
+  "supporting_inputs_unchanged": {
+    "assets.json": "253ca670eb7a6547507296969ee949ad688f45a75d1d87511a51815539d63ee3",
+    "references.bib": "c3a5f4f3a710c5caa95f72f0b9884cdb8d696bed8b072539ff9ab465319c6442",
+    "figures/overview.pdf": "2f459128fab0fe1ce20794828e8d95f8abe7d345871d838c2c67b16bb0bfd8ed",
+    "figures/controlled.pdf": "483f177d6e8362b8398cda843631f461b85c1d4af7e0fe8938e5bd93fde31a55",
+    "figures/scaling.pdf": "f25603ac78f161e7d75d530c434abf1d96fdad5010858e579842e6d3b9d3d456",
+    "figures/physical_cost.pdf": "3baea101a74e8a2ff6a5818d1ef842f119acdca41c252bbd72876c415674f9b8",
+    "figures/responses.pdf": "49195830c955cf068fc7fe21a6ceb911a97a8bff00e949a06b5bdedbf0d2d8a9",
+    "figures/A_process_graph.pdf": "7e414d3302fa8d3105859f92395947c9feb05773ccc1916ac36562077d5de2cf",
+    "figures/S_M5_component_1.pdf": "5c42003084c55247c257c69a26cf12b9ad30e5cde3b4769c3dbc844421896108",
+    "figures/S_M5_component_2.pdf": "5903d7d13b80fb4b1f354b2de4dc3acae43317f8b12f0d446f83abeaad0d6ba0",
+    "svproc.cls": "ddfc1f23edfbb51f13bb6a6e427b63c41cc9a965f08a3bc65e83c81ee9ae9560",
+    "aliascnt.sty": "8d17979fd3ca18f4ac7a379d039f47bf63ffe0409d19c5399d6f3611ed50f9d5",
+    "remreset.sty": "d8b2679ec5c20723a4766690cd46b6bc0ffd20a6555205cefc1521ecb65794a4"
+  },
+  "scoped_replacements": 29,
+  "replacement_occurrences": 32,
+  "word_diff": {
+    "scope": "Word tokens in LaTeX source, including commands; punctuation excluded",
+    "original": 9471,
+    "revised": 9538,
+    "retained": 9346,
+    "removed": 125,
+    "added": 192
+  },
+  "abstract_words": 223,
+  "clean_pdf": {
+    "pages": 24,
+    "main_pages": 18,
+    "appendix_start_page": 19,
+    "references": 21,
+    "no_overfull_boxes": true,
+    "resolved_references": true,
+    "embedded_fonts": true,
+    "sha256": "11ed17c073de79930cd04f302bb085a4818366338ec95e2011d3739b13630b1d",
+    "bytes": 2855313
+  },
+  "diff_pdf": {
+    "pages": 25,
+    "main_pages": 19,
+    "appendix_start_page": 20,
+    "references": 21,
+    "no_overfull_boxes": true,
+    "resolved_references": true,
+    "embedded_fonts": true,
+    "sha256": "724807e3a01a0a68dd5f1f7c55193c309d09da61168b47b6c7ff4b774ce40055",
+    "bytes": 2867291
+  },
+  "scope": "Reviewer-requested text changes only; no new experiments, numerical results or causal claims.",
+  "source_zip": {
+    "file": "main-cameraready-source.zip",
+    "sha256": "0a4428a07c866ee7fe807037ffd259a8e8b17f16ef1f43a22dad4f07f8f1674f",
+    "bytes": 2643852,
+    "members": {
+      "main-cameraready.tex": "c9cb51a76935c86d3a47712fb6546920ef5aed7aceb37925570c86281c8fede3",
+      "references.bib": "c3a5f4f3a710c5caa95f72f0b9884cdb8d696bed8b072539ff9ab465319c6442",
+      "figures/overview.pdf": "2f459128fab0fe1ce20794828e8d95f8abe7d345871d838c2c67b16bb0bfd8ed",
+      "figures/controlled.pdf": "483f177d6e8362b8398cda843631f461b85c1d4af7e0fe8938e5bd93fde31a55",
+      "figures/scaling.pdf": "f25603ac78f161e7d75d530c434abf1d96fdad5010858e579842e6d3b9d3d456",
+      "figures/physical_cost.pdf": "3baea101a74e8a2ff6a5818d1ef842f119acdca41c252bbd72876c415674f9b8",
+      "figures/responses.pdf": "49195830c955cf068fc7fe21a6ceb911a97a8bff00e949a06b5bdedbf0d2d8a9",
+      "figures/A_process_graph.pdf": "7e414d3302fa8d3105859f92395947c9feb05773ccc1916ac36562077d5de2cf",
+      "figures/S_M5_component_1.pdf": "5c42003084c55247c257c69a26cf12b9ad30e5cde3b4769c3dbc844421896108",
+      "figures/S_M5_component_2.pdf": "5903d7d13b80fb4b1f354b2de4dc3acae43317f8b12f0d446f83abeaad0d6ba0",
+      "svproc.cls": "ddfc1f23edfbb51f13bb6a6e427b63c41cc9a965f08a3bc65e83c81ee9ae9560",
+      "aliascnt.sty": "8d17979fd3ca18f4ac7a379d039f47bf63ffe0409d19c5399d6f3611ed50f9d5",
+      "remreset.sty": "d8b2679ec5c20723a4766690cd46b6bc0ffd20a6555205cefc1521ecb65794a4",
+      "README_SOURCE.txt": "93dbfbd08c41b00d79daef2282d881dd17d210cbde9aec6d6c6185c3eb0fca14"
+    },
+    "verification": {
+      "integrity": "passed",
+      "standalone_compile": "passed",
+      "pages": 24,
+      "all_members_match_sources": true,
+      "repository_inputs_required": false,
+      "pdf_text_matches_delivered_pdf": true,
+      "all_24_rendered_pages_match": true,
+      "no_overfull_boxes": true,
+      "resolved_references": true,
+      "embedded_fonts": true,
+      "paper_source_and_pdfs_unchanged_during_packaging": true
+    }
+  }
+}

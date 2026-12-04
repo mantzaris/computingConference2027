@@ -1,0 +1,210 @@
+{
+  "baseline": "../manuscript/main.tex",
+  "baseline_commit": "e95887f",
+  "baseline_sha256": "cb6e5ea9563706b5637b556fef486017cd6c188c3f356401c44d6ad39931ad8a",
+  "edits": [
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Use the existing hyphenated technical term consistently.",
+      "before": "disturbance guided",
+      "after": "disturbance-guided",
+      "occurrences": 2
+    },
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Use the existing hyphenated technical term consistently.",
+      "before": "sliced Wasserstein",
+      "after": "sliced-Wasserstein",
+      "occurrences": 2
+    },
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Use the existing hyphenated technical term consistently.",
+      "before": "single graph",
+      "after": "single-graph",
+      "occurrences": 2
+    },
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Use the existing nontarget spelling consistently.",
+      "before": "joint non-target sliced-Wasserstein",
+      "after": "joint nontarget sliced-Wasserstein",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Identify the two names used for the same repair procedure.",
+      "before": "Our first contribution is disturbance-guided repair evaluated on independent",
+      "after": "Our first contribution is disturbance-guided (diagnostic) repair evaluated on independent",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 terminology",
+      "reason": "Use the defined procedure name in the selection description.",
+      "before": "This average score repair selects from the bank using the mean calibration score,",
+      "after": "Diagnostic repair selects from the bank using the mean calibration score,",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Avoid the unexplained, once-used ABAPC-LLM acronym; retain its citation.",
+      "before": "ABAPC-LLM integrates fallible",
+      "after": "Li and Russo's approach integrates fallible",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define DSF before its first use in DCDI-DSF.",
+      "before": "neural mechanisms and includes a flow variant",
+      "after": "neural mechanisms and includes a deep sigmoidal flow (DSF) variant",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define ES before the mixture equation.",
+      "before": "We fit a small mixture with the energy score",
+      "after": "We fit a small mixture with the energy score (ES)",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define the optimizer abbreviation at first use.",
+      "before": "Fits use Adam weight decay",
+      "after": "Fits use adaptive moment estimation (Adam) with weight decay",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define GPU at first use.",
+      "before": "Grouped GPU execution keeps separate parameters and stopping states.",
+      "after": "Grouped graphics processing unit (GPU) execution keeps separate parameters and stopping states.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Identify T2 at its first appearance, before its equation.",
+      "before": "The synthetic primary endpoint is a joint nontarget sliced-Wasserstein error at",
+      "after": "The synthetic primary endpoint (T2) is a joint nontarget sliced-Wasserstein error at",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Use the defined DSF abbreviation and define CUDA at first use.",
+      "before": "Its official deep sigmoidal flow density is used with a bounded\nCUDA optimization adaptation.",
+      "after": "Its official DSF density uses a bounded optimization adaptation in\nCompute Unified Device Architecture (CUDA).",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define PWM before its use in the process graph.",
+      "before": "two fan duty fractions, hatch angle, two speeds in\nrpm,",
+      "after": "two fan pulse-width modulation (PWM) duty fractions, hatch angle, two speeds in\nrevolutions per minute (rpm),",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define confidence intervals before CI in the tables.",
+      "before": "Synthetic 95\\% intervals use",
+      "after": "Synthetic 95\\% confidence intervals (CIs) use",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define SiLU at first use.",
+      "before": "width-64 SiLU hidden layers.",
+      "after": "width-64 sigmoid linear unit (SiLU) hidden layers.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define ReLU at first use.",
+      "before": "two width-64 leaky-ReLU hidden layers",
+      "after": "two width-64 leaky rectified linear unit (ReLU) hidden layers",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations",
+      "reason": "Define RMSprop at first use.",
+      "before": "optimizer uses RMSprop",
+      "after": "optimizer uses root mean square propagation (RMSprop)",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 readability",
+      "reason": "Split the unclear introductory research question.",
+      "before": "Given an imperfect directed acyclic graph (DAG) and the limited intervention data, which\nchanges deserved fittings, and question 'should they replace the initial model'?",
+      "after": "Given an imperfect directed acyclic graph (DAG) and limited intervention data,\nwhich changes merit fitting? Should their predictions replace those of the initial model?",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 readability",
+      "reason": "Separate the definitions of the two distance arrays; preserve the equation.",
+      "before": "Vector $a$ and matrix\n$B$ contain a component to observation and a component to component mean distances,\nequally weighted across environments.",
+      "after": "Vector $a$ contains mean component-to-observation distances; matrix\n$B$ contains mean component-to-component distances. Both average environments equally.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 readability",
+      "reason": "Clarify the direction of the defined mean contrast.",
+      "before": "be the generated high from -low mean",
+      "after": "be the generated high-minus-low mean contrast",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R2 grammar",
+      "reason": "Apply the exact plural correction requested for Section 3.5.",
+      "before": "each of the procedure will receive",
+      "after": "each of the procedures will receive",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 abbreviations and readability",
+      "reason": "Spell out AI in the declaration and simplify its awkward sentence.",
+      "before": "Generative AI assisted code development, and the workflow execution with remote the GPU.",
+      "after": "Generative artificial intelligence (AI) assisted code development and remote GPU workflow execution.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 scope",
+      "reason": "Attribute the wind-tunnel gain to fixed-graph mechanisms in the abstract.",
+      "before": "whereas flexible mechanisms improve wind tunnel\nintervention contrast prediction.",
+      "after": "whereas fixed-graph flows improve wind tunnel\nintervention contrast prediction without a demonstrated benefit from diagnostic priorities.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 scope",
+      "reason": "Explicitly confine the clear diagnostic advantage to the tested small systems.",
+      "before": "Disturbance-guided repair achieves the strongest average prediction in the\nprincipal small-system comparison. Its benefit under limited fitting budgets\nsupports using inferred disturbances to direct computation toward promising\nstructural changes.",
+      "after": "Disturbance-guided repair's clear average advantage is confined to fifteen\nfive-node synthetic systems, five per mechanism family. Within this comparison,\nits benefit under limited fitting budgets supports using inferred disturbances\nto prioritize structural changes.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 scope",
+      "reason": "State the real-data baseline rankings and their implication explicitly.",
+      "before": "Yet ridge\nperforms best on the light-tunnel polarizer task, and diagnostic repair provides\nlittle advantage over random repair in the wind tunnel. These findings identify\na useful deployment principle.",
+      "after": "Ridge performs best on the light-tunnel polarizer task. In the wind tunnel,\ndiagnostic and random repair are nearly tied (0.331 versus 0.332), while the\ncapped DCDI-DSF baseline has the lowest observed error (0.220). These results\ndo not demonstrate a benefit from disturbance-guided priorities on real data.\nThe wind-tunnel evidence supports flexible fixed-graph mechanisms more strongly\nthan graph repair.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R2 structural recovery and next steps",
+      "reason": "Require future scaling improvements to assess graph recovery as well as prediction.",
+      "before": "and more effective structural moves. Ensemble generation also carries a cost,",
+      "after": "and more effective structural moves. Future work should test these changes\nagainst both structural recovery and intervention prediction. Ensemble generation also carries a cost,",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 scope",
+      "reason": "Limit the conclusion about the accuracy/harm tradeoff to the small-system comparison.",
+      "before": "Together, these results establish a practical\naccuracy and deterioration tradeoff when updating an uncertain causal model.",
+      "after": "This accuracy and deterioration tradeoff is demonstrated\nwithin that small-system comparison.",
+      "occurrences": 1
+    },
+    {
+      "reviewer": "R1 scope",
+      "reason": "Replace the broad final claim with the supported fixed-graph finding and repair limitation.",
+      "before": "The central contribution is an approach that\nconnects predictive improvement with explicit checks on deterioration, cost\nand experimental interpretation, providing a foundation for more dependable\ngenerative causal models.",
+      "after": "The evidence supports flexible mechanisms on the initial graph in the wind\ntunnel; it does not establish a general advantage of graph repair.",
+      "occurrences": 1
+    }
+  ]
+}
