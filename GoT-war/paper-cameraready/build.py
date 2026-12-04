@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import zipfile
 
 
 HERE = Path(__file__).resolve().parent
@@ -18,6 +19,18 @@ ROOT = HERE.parent
 BASE = ROOT / "paper/final"
 BUILD = ROOT / ".private/cameraready-review/build"
 STEM = "main-cameraready"
+AUTHORS = ["Alexander V. Mantzaris", "Samira Jahangiri", "James H. Korris"]
+REVIEWED_BODY_SHA256 = "1d022721a07863eca5667ddf30dbae91d0352b439669e3e399e5f801c670b856"
+AUTHOR_UPDATES = [
+    (r"pdfauthor={Alexander V. Mantzaris and James H. Korris}",
+     r"pdfauthor={Alexander V. Mantzaris, Samira Jahangiri and James H. Korris}"),
+    (r"\author{Alexander V. Mantzaris\inst{1} \and James H. Korris\inst{2}}",
+     r"\author{Alexander V. Mantzaris\inst{1} \and Samira Jahangiri\inst{1} \and James H. Korris\inst{2}}"),
+    (r"\authorrunning{A. V. Mantzaris and J. H. Korris}",
+     r"\authorrunning{A. V. Mantzaris, S. Jahangiri and J. H. Korris}"),
+    (r"\email{alexander.mantzaris@ucf.edu}",
+     r"\email{alexander.mantzaris@ucf.edu, samira.jahangiri@ucf.edu}"),
+]
 UNCHANGED = [
     "captions.tex", "benchmark_values.tex", "references.bib",
     "svproc.cls", "aliascnt.sty", "remreset.sty",
@@ -46,6 +59,7 @@ def protected_content(source):
         "equations": re.findall(r"\\begin\{equation\}(.*?)\\end\{equation\}", source, re.S),
         "headings": re.findall(r"\\(?:sub)?section\*?\{[^\n]*", source),
         "identity": re.findall(r"\\(?:title|titlerunning|author|authorrunning|keywords)\{[^\n]*", source),
+        "affiliations": re.findall(r"\\institute\{.*?\\maketitle", source, re.S),
         "figures": re.findall(r"\\begin\{figure\}.*?\\end\{figure\}", source, re.S),
         "citation_keys": sorted(set(k for group in re.findall(r"\\cite\{([^}]+)\}", source)
                                      for k in group.split(","))),
@@ -80,7 +94,14 @@ def compile_pdf(stem, folder):
     assert not re.search(r"undefined|Rerun to get cross-references right", log, re.I), stem
     assert "Overfull" not in log, stem + ": overfull box"
     assert not re.search(r"\sno\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$", fonts, re.M), stem
-    assert all(name in text for name in ["Alexander V. Mantzaris", "James H. Korris"]), stem
+    assert all(name in text for name in AUTHORS), stem
+    assert "samira.jahangiri@ucf.edu" in text, stem
+    metadata_author = re.search(r"^Author:\s*(.*)$", info, re.M)[1]
+    assert all(name in metadata_author for name in AUTHORS), stem
+    assert [metadata_author.index(name) for name in AUTHORS] == sorted(metadata_author.index(name) for name in AUTHORS), stem
+    if stem == STEM:
+        first_page = text.split("\f", 1)[0]
+        assert [first_page.index(name) for name in AUTHORS] == sorted(first_page.index(name) for name in AUTHORS)
     return {
         "pages": int(re.search(r"Pages:\s+(\d+)", info)[1]),
         "main_pages": int(re.search(r"\\newlabel\{sec:main-end\}\{\{[^}]*\}\{(\d+)\}", aux)[1]),
@@ -91,12 +112,58 @@ def compile_pdf(stem, folder):
     }
 
 
+def make_source_zip(clean):
+    """Package the clean source and fresh bibliography after a successful build."""
+    entries = {STEM + ".tex": (HERE / (STEM + ".tex")).read_bytes()}
+    entries.update({name: (HERE / name).read_bytes() for name in UNCHANGED})
+    entries[STEM + ".bbl"] = (BUILD / "clean" / (STEM + ".bbl")).read_bytes()
+    instructions = (
+        "Camera-ready source package\n\n"
+        "Explaining Narrative Events with Generative AI and Structural Causal Models\n"
+        "Alexander V. Mantzaris, Samira Jahangiri and James H. Korris\n\n"
+        "Main source: main-cameraready.tex\nOutput: main-cameraready.pdf\n\n"
+        "Extract all files into one directory. Requires pdfLaTeX, BibTeX,\n"
+        "newtxtext/newtxmath and the standard packages listed in the source.\n"
+        "The class/styles, seven figure PDFs, bibliography, captions and benchmark\n"
+        "table are included. No repository paths are required.\n\n"
+        "Compile from the extracted directory:\n"
+        "pdflatex -interaction=nonstopmode -halt-on-error main-cameraready.tex\n"
+        "bibtex main-cameraready\n"
+        "pdflatex -interaction=nonstopmode -halt-on-error main-cameraready.tex\n"
+        "pdflatex -interaction=nonstopmode -halt-on-error main-cameraready.tex\n\n"
+        "The generated main-cameraready.bbl is included as well as references.bib.\n"
+        "The clean paper has %d pages (%d main text, %d references/appendices).\n"
+        "This package contains the clean camera-ready sources, without review markup.\n"
+        % (clean["pages"], clean["main_pages"], clean["pages"] - clean["main_pages"])
+    )
+    entries["README_SOURCE.txt"] = instructions.encode()
+    archive = HERE / (STEM + "-source.zip")
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+        for name, data in entries.items():
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            bundle.writestr(info, data)
+    with zipfile.ZipFile(archive) as bundle:
+        assert bundle.testzip() is None
+        assert set(bundle.namelist()) == set(entries)
+        assert all(bundle.read(name) == data for name, data in entries.items())
+    return {"file": archive.name, "sha256": sha(archive), "bytes": archive.stat().st_size,
+            "members": {name: hashlib.sha256(data).hexdigest() for name, data in entries.items()}}
+
+
 def main():
     baseline_paths = [p for p in BASE.iterdir() if p.is_file()]
     baseline_hashes = {p.name: sha(p) for p in baseline_paths}
     before = (BASE / "manuscript.tex").read_text()
     after = (HERE / (STEM + ".tex")).read_text()
-    assert protected_content(before) == protected_content(after), "Protected manuscript content changed"
+    # Allow exactly the requested author fields, preserving the reviewed body.
+    original_authorship = after
+    for old, new in AUTHOR_UPDATES:
+        assert before.count(old) == original_authorship.count(new) == 1, new
+        original_authorship = original_authorship.replace(new, old)
+    assert protected_content(before) == protected_content(original_authorship), "Protected manuscript content changed"
+    assert hashlib.sha256(after.split(r"\maketitle", 1)[1].encode()).hexdigest() == REVIEWED_BODY_SHA256, "Reviewed manuscript body changed"
     for name in UNCHANGED:
         assert sha(BASE / name) == sha(HERE / name), "Changed supporting input: " + name
 
@@ -110,6 +177,7 @@ def main():
                 str(BASE / "manuscript.tex"), str(HERE / (STEM + ".tex"))])
     diff = diff.replace(str(BASE / "manuscript.tex"), "../paper/final/manuscript.tex")
     diff = diff.replace(str(HERE / (STEM + ".tex")), STEM + ".tex")
+    diff = diff.replace("%DIF > \n", "%DIF >\n")
     # Markup is confined to the review copy; the clean manuscript has no legend.
     legend = (r"\par\smallskip{\footnotesize\noindent Review copy: "
               r"\DIFadd{blue underlining = additions}; "
@@ -123,6 +191,7 @@ def main():
     assert clean["references"] == marked["references"] == 29
     assert clean["figure_captions"] == marked["figure_captions"] == 7
     assert baseline_hashes == {p.name: sha(p) for p in baseline_paths}, "Original paper changed"
+    archive = make_source_zip(clean)
 
     words = lambda s: re.findall(r"\b[\w]+(?:[-'][\w]+)*\b", s)
     old_words, new_words = words(before), words(after)
@@ -142,12 +211,17 @@ def main():
         "source_sha256": sha(HERE / (STEM + ".tex")),
         "original_paper_files_unchanged": True,
         "unchanged_supporting_inputs": {n: sha(HERE / n) for n in UNCHANGED},
-        "protected_content_unchanged": list(protected_content(before)),
+        "protected_content_unchanged": [k for k in protected_content(before) if k not in ("identity", "preamble", "affiliations")],
+        "preserved_except_requested_author_fields": ["identity", "preamble", "affiliations"],
+        "authorship_update": {"authors_in_order": AUTHORS, "second_author_email": "samira.jahangiri@ucf.edu",
+                              "second_author_affiliation": "Same existing UCF affiliation as Alexander V. Mantzaris (institution 1), USA",
+                              "reviewed_body_unchanged": True, "reviewed_body_sha256": REVIEWED_BODY_SHA256},
         "word_diff": {"scope": "Word tokens in LaTeX source, including commands; punctuation excluded",
                       "original": len(old_words), "revised": len(new_words),
                       "retained": retained, "removed": removed, "added": added},
         "abstract_words": len(words(abstract)),
         "clean_pdf": clean, "diff_pdf": marked,
+        "source_zip": archive,
         "scientific_scope": "Text revision only; no new annotation, comparison experiment, inference or result claims.",
     }
     (HERE / "verification.json").write_text(json.dumps(report, indent=2) + "\n")

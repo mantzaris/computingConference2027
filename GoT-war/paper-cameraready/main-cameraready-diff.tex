@@ -1,13 +1,17 @@
 \documentclass{svproc}
 %DIF LATEXDIFF DIFFERENCE FILE
 %DIF DEL ../paper/final/manuscript.tex               Sun Nov 15 22:04:05 2026
-%DIF ADD main-cameraready.tex   Sat Nov 28 12:04:07 2026
+%DIF ADD main-cameraready.tex   Fri Dec  4 16:46:22 2026
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{newtxtext,newtxmath}
 \usepackage{graphicx,amsmath,booktabs,array,url,flafter}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Explaining Narrative Events with Generative AI and Structural Causal Models},pdfauthor={Alexander V. Mantzaris and James H. Korris},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+%DIF 7c7
+%DIF < \hypersetup{pdftitle={Explaining Narrative Events with Generative AI and Structural Causal Models},pdfauthor={Alexander V. Mantzaris and James H. Korris},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+%DIF -------
+\hypersetup{pdftitle={Explaining Narrative Events with Generative AI and Structural Causal Models},pdfauthor={Alexander V. Mantzaris, Samira Jahangiri and James H. Korris},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}} %DIF >
+%DIF -------
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \input{captions.tex}
@@ -63,12 +67,16 @@
 \raggedbottom
 \title{Explaining Narrative Events with Generative AI and Structural Causal Models}
 \titlerunning{Explaining Narrative Events}
-\author{Alexander V. Mantzaris\inst{1} \and James H. Korris\inst{2}}
-\authorrunning{A. V. Mantzaris and J. H. Korris}
-\institute{University of Central Florida (UCF)\\
+\author{Alexander V. Mantzaris\inst{1} \and \DIFaddbegin \DIFadd{Samira Jahangiri}\inst{1} \and \DIFaddend James H. Korris\inst{2}}
+\DIFdelbegin %DIFDELCMD < \authorrunning{A. V. Mantzaris and J. H. Korris}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \authorrunning{A. V. Mantzaris, S. Jahangiri and J. H. Korris}
+\DIFaddend \institute{University of Central Florida (UCF)\\
 4000 University Blvd, Orlando, FL 32817, USA\\
-\email{alexander.mantzaris@ucf.edu}
-\and
+\DIFdelbegin %DIFDELCMD < \email{alexander.mantzaris@ucf.edu}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \email{alexander.mantzaris@ucf.edu, samira.jahangiri@ucf.edu}
+\DIFaddend \and
 Creative Technologies Inc.\\
 \email{james.korris@cretecinc.com}}
 \maketitle
